@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Chart Animations */
+    circle {
+      transition: stroke-width 0.3s ease, opacity 0.3s ease;
+      cursor: pointer;
+    }
+
+    circle:hover {
+      opacity: 0.9;
+    }
+
+    #tooltip {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    /* Scrollbars */
+    .hide-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .cursor-grab {
+      cursor: grab;
+    }
+
+    .cursor-grabbing {
+      cursor: grabbing;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .rotate-90 {
+      transform: rotate(90deg);
+    }
+
+    .arrow-transition {
+      transition: transform 0.3s ease;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 overflow-x-hidden font-sans">
+
+  <!-- HEADER -->
+   <header class="w-full bg-[#252B3B] text-[#e9ecef] shadow-md sticky top-0  z-50">
+    <div class="w-full h-16 px-4 lg:px-6  flex items-center justify-between">
+
+    
+      <div class="flex items-center gap-4 lg:gap-6">
+      
+        <div class="shrink-0">
+          <img class="w-20 md:w-24 hidden md:block cursor-pointer relative left-12" src="/image/logo-light.png" alt="Logo">
+           <img class="w-6  block md:hidden cursor-pointer relative " src="/image/logo-sm.png" alt="Logo">
+        </div>
+
+      
+        <button class="text-xl hover:text-white relative lg:left-20 md:left-20 left-5 transition-colors">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+      
+        <div class="hidden md:flex items-center relative">
+          <i class="fa-solid fa-magnifying-glass absolute top-2 left-20 text-[#929597] text-sm"></i>
+          <input 
+            class=" bg-transparent relative left-20 text-white text-sm rounded-full py-1.5 pl-9 pr-4 w-48 lg:w-64 outline-none   placeholder-[#929597] transition-all"
+            type="text" placeholder="Search...">
+        </div>
+        
+       
+        <div class="hidden lg:block relative">
+          <button id="megaMenuBtn" class="text-sm font-medium text-[#e9ecef] text-[14px] relative left-16 hover:text-white flex items-center gap-1 transition-colors">
+            Mega Menu <i class="fa-solid fa-angle-down text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+       
+      <div class="flex items-center gap-3 sm:gap-5">
+        
+       
+        <button class="md:hidden text-lg text-[#e9ecef] hover:text-white">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+         
+        <div class="hidden sm:flex items-center gap-4">
+          <img class="w-6 cursor-pointer opacity-90 hover:opacity-100" src="/image/us.jpg" alt="Flag">
+          
+          <button class="text-lg hover:text-white transition-colors">
+            <i class="fa-solid fa-border-all"></i>
+          </button>
+          
+          <button class="hidden md:block text-lg hover:text-white transition-colors">
+            <i class="fa-solid fa-expand"></i>
+          </button>
+
+         
+          <button class="relative text-lg hover:text-white  transition-colors block">
+  <i class="fa-regular fa-bell"></i>
+  <span class="bg-red-500 w-2 h-2 rounded-full absolute top-0 right-0.5 border border-[#252B3B]"></span>
+</button>
+
+        </div>
+
+       
+        <div class="relative">
+          <button id="userBtn" class="flex items-center gap-3 focus:outline-none">
+            <img class="w-9 h-9 rounded-full border-2 border-[#5C606C] object-cover" src="/image/avatar-1.jpg" alt="User">
+            <div class="hidden md:flex items-center gap-1 text-sm">
+              <span>Julia</span>
+              <i class="fa-solid fa-angle-down text-[10px]"></i>
+            </div>
+          </button>
+
+          
+          <div id="dropdownMenu" class="hidden absolute right-0 mt-3 w-48 bg-white rounded shadow-lg border border-gray-200 text-gray-700 py-2 z-50 animate-fade-in-down">
+             <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100"><i class="fa-regular fa-user mr-2 w-4"></i> Profile</a>
+             <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100"><i class="fa-solid fa-wallet mr-2 w-4"></i> My Wallet</a>
+             <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100"><i class="fa-solid fa-gear mr-2 w-4"></i> Settings</a>
+             <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100"><i class="fa-solid fa-lock mr-2 w-4"></i> Lock Screen</a>
+             <div class="h-px bg-gray-200 my-2"></div>
+             <a href="#" class="block px-4 py-2 text-sm text-red-500 hover:bg-gray-50"><i class="fa-solid fa-power-off mr-2 w-4"></i> Logout</a>
+          </div>
+        </div>
+
+        
+        <button id="mobileMenuToggle" class="lg:hidden text-lg ml-2">
+           <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+        
+        <button class="hidden lg:block text-lg hover:animate-spin-slow">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+      </div>
+    </div>
+
+    
+    <div id="megaMenu" class="hidden absolute top-16 left-0 w-full bg-white text-[#2d3448] shadow-xl border-t border-gray-200 z-40">
+      <div class="container mx-auto px-4 py-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          
+          
+          <div>
+            <h3 class="text-[#1d222e] text-sm font-bold uppercase mb-3">UI Components</h3>
+            <ul class="space-y-2 text-sm text-gray-500">
+              <li><a href="#" class="hover:text-blue-600">Lightbox</a></li>
+              <li><a href="#" class="hover:text-blue-600">Range Slider</a></li>
+              <li><a href="#" class="hover:text-blue-600">Sweet Alert</a></li>
+              <li><a href="#" class="hover:text-blue-600">Rating</a></li>
+              <li><a href="#" class="hover:text-blue-600">Forms</a></li>
+              <li><a href="#" class="hover:text-blue-600">Tables</a></li>
+              <li><a href="#" class="hover:text-blue-600">Charts</a></li>
+            </ul>
+          </div>
+
+         
+          <div>
+            <h3 class="text-[#1d222e] text-sm font-bold uppercase mb-3">Applications</h3>
+            <ul class="space-y-2 text-sm text-gray-500">
+              <li><a href="#" class="hover:text-blue-600">Ecommerce</a></li>
+              <li><a href="#" class="hover:text-blue-600">Calendar</a></li>
+              <li><a href="#" class="hover:text-blue-600">Email</a></li>
+              <li><a href="#" class="hover:text-blue-600">Projects</a></li>
+              <li><a href="#" class="hover:text-blue-600">Tasks</a></li>
+              <li><a href="#" class="hover:text-blue-600">Contacts</a></li>
+            </ul>
+          </div>
+
+          
+          <div>
+            <h3 class="text-[#1d222e] text-sm font-bold uppercase mb-3">Extra Pages</h3>
+            <ul class="space-y-2 text-sm text-gray-500">
+              <li><a href="#" class="hover:text-blue-600">Light Sidebar</a></li>
+              <li><a href="#" class="hover:text-blue-600">Compact Sidebar</a></li>
+              <li><a href="#" class="hover:text-blue-600">Horizontal Layout</a></li>
+              <li><a href="#" class="hover:text-blue-600">Maintenance</a></li>
+              <li><a href="#" class="hover:text-blue-600">Coming Soon</a></li>
+              <li><a href="#" class="hover:text-blue-600">Timeline</a></li>
+              <li><a href="#" class="hover:text-blue-600">FAQs</a></li>
+            </ul>
+          </div>
+
+           
+          <div>
+            <h3 class="text-[#1d222e] text-sm font-bold uppercase mb-3">Components</h3>
+            <ul class="space-y-2 text-sm text-gray-500">
+              <li><a href="#" class="hover:text-blue-600">Lightbox</a></li>
+              <li><a href="#" class="hover:text-blue-600">Range Slider</a></li>
+              <li><a href="#" class="hover:text-blue-600">Sweet Alert</a></li>
+              <li><a href="#" class="hover:text-blue-600">Rating</a></li>
+              <li><a href="#" class="hover:text-blue-600">Forms</a></li>
+              <li><a href="#" class="hover:text-blue-600">Charts</a></li>
+            </ul>
+          </div>
+
+          
+          <div class="hidden lg:block">
+            <img class="max-w-full h-auto object-contain" src="/image/megamenu-img.png" alt="Promotion">
+          </div>
+
+        </div>
+      </div>
+    </div>
+    
+    
+    <div id="mobileDrawer" class="hidden lg:hidden bg-[#2a3042] border-t border-gray-700 w-full absolute top-16 left-0 z-30 p-4">
+        <p class="text-gray-400 text-xs uppercase font-semibold mb-2">Quick Access</p>
+        <div class="grid grid-cols-3 gap-4 text-center mb-4">
+            <div class="bg-[#252b3b] p-2 rounded hover:bg-gray-700 cursor-pointer">
+                <i class="fa-solid fa-border-all text-white mb-1"></i>
+                <p class="text-xs text-gray-300">Apps</p>
+            </div>
+            <div class="bg-[#252b3b] p-2 rounded hover:bg-gray-700 cursor-pointer">
+                 <img class="w-5 mx-auto mb-1" src="/image/us.jpg" alt="US">
+                 <p class="text-xs text-gray-300">Language</p>
+            </div>
+            <div class="bg-[#252b3b] p-2 rounded hover:bg-gray-700 cursor-pointer">
+                <i class="fa-solid fa-gear text-white mb-1"></i>
+                <p class="text-xs text-gray-300">Settings</p>
+            </div>
+        </div>
+        <button class="w-full text-left text-sm text-gray-300 py-2 border-t border-gray-600" onclick="document.getElementById('megaMenuBtn').click()">
+            View Mega Menu Options <i class="fa-solid fa-arrow-right float-right mt-1"></i>
+        </button>
+    </div>
+
+  </header>
+
+
+
+
+
+
+
+
+
+
+  <!-- MAIN LAYOUT -->
+  <div class="flex min-h-screen relative">
+
+    <!-- Mobile Overlay -->
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden transition-opacity opacity-0"></div>
+
+    <!-- SIDEBAR -->
+    <section id="sidebar" class="fixed top-16 left-0 z-50 h-[calc(100vh-64px)] w-[250px] bg-white shadow-xl border-r border-gray-100 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col overflow-y-auto custom-scrollbar">
+      <div class="flex flex-col items-center justify-center py-8 bg-white">
+        <div class="relative -top-2">
+          <img src="/image/avatar-1.jpg" alt="Profile" class="w-[81px] h-[81px] rounded-full border-4 border-gray-50 object-cover shadow-sm">
+        </div>
+        <h2 class="mt-0 text-[#1d222e] tracking-wide font-semibold text-[16px]">Julia Hudda</h2>
+        <p class="text-xs mt-1 text-[#2d3348bf] tracking-wide font-medium"><i class="fa-regular fa-circle-dot text-green-400"></i>&nbsp;Online</p>
+      </div>
+
+      <div class="flex-1 pb-10">
+        <div class="px-6 mt-6 mb-2 text-[11px] font-bold text-gray-400 uppercase tracking-wider">Menu</div>
+        <ul class="space-y-1">
+          <li>
+            <a href="#" class="flex items-center justify-between px-6 py-3 text-sm hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-house w-5 text-center text-blue-600 group-hover:text-blue-600 transition-colors"></i>
+                <span class="font-medium text-blue-600 text-[13px]">Dashboard</span>
+              </div>
+              <span class="bg-green-500 text-white text-[10px] font-bold px-2 py-0.1 rounded-full">3</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <i class="fa-regular fa-calendar w-5 text-center text-gray-400 group-hover:text-blue-600 mr-3 transition-colors"></i>
+              <span class="font-medium text-[13px] text-[#6c757d]">Calendar</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <i class="fa-regular fa-envelope w-5 text-center text-gray-400 group-hover:text-blue-600 mr-3 transition-colors"></i>
+              <span class="font-medium text-[13px] text-[#6c757d]">Email</span>
+            </a>
+          </li>
+          <li>
+            <button class="menu-toggle w-full flex items-center justify-between px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-table-columns w-5 text-center text-gray-400 group-hover:text-blue-600"></i>
+                <span class="font-medium text-[13px] text-[#6c757d]">Layouts</span>
+              </div>
+              <i class="fa-solid fa-angle-right text-[10px] text-gray-400 arrow-transition group-hover:text-blue-600"></i>
+            </button>
+            <ul class="submenu hidden bg-gray-50/50 border-l-2 border-transparent ml-6 mr-4 rounded-sm mb-1">
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Vertical</a></li>
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Horizontal</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="px-6 mt-6 mb-2 text-[11px] font-bold text-gray-400 uppercase tracking-wider">Pages</div>
+        <ul class="space-y-1">
+          <li>
+            <button class="menu-toggle w-full flex items-center justify-between px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-user w-5 text-center text-gray-400 group-hover:text-blue-600"></i>
+                <span class="font-medium text-[13px] text-[#6c757d]">Authentication</span>
+              </div>
+              <i class="fa-solid fa-angle-right text-[10px] text-gray-400 arrow-transition group-hover:text-blue-600"></i>
+            </button>
+            <ul class="submenu hidden bg-gray-50/50 ml-6 mr-4 rounded-sm mb-1">
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Login</a></li>
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Register</a></li>
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Recover Password</a></li>
+            </ul>
+          </li>
+          <li>
+            <button class="menu-toggle w-full flex items-center justify-between px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-file-lines w-5 text-center text-gray-400 group-hover:text-blue-600"></i>
+                <span class="font-medium text-[13px] text-[#6c757d]">Utility</span>
+              </div>
+              <i class="fa-solid fa-angle-right text-[10px] text-gray-400 arrow-transition group-hover:text-blue-600"></i>
+            </button>
+            <ul class="submenu hidden bg-gray-50/50 ml-6 mr-4 rounded-sm mb-1">
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Starter Page</a></li>
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Maintenance</a></li>
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Error 404</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="px-6 mt-6 mb-2 text-[11px] font-bold text-gray-400 uppercase tracking-wider">Components</div>
+        <ul class="space-y-1">
+          <li>
+            <button class="menu-toggle w-full flex items-center justify-between px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-layer-group w-5 text-center text-gray-400 group-hover:text-blue-600"></i>
+                <span class="font-medium text-[13px] text-[#6c757d]">UI Elements</span>
+              </div>
+              <i class="fa-solid fa-angle-right text-[10px] text-gray-400 arrow-transition group-hover:text-blue-600"></i>
+            </button>
+            <ul class="submenu hidden bg-gray-50/50 ml-6 mr-4 rounded-sm mb-1">
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Alerts</a></li>
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Buttons</a></li>
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Cards</a></li>
+            </ul>
+          </li>
+          <li>
+            <button class="menu-toggle w-full flex items-center justify-between px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-briefcase w-5 text-center text-gray-400 group-hover:text-blue-600"></i>
+                <span class="font-medium text-[13px] text-[#6c757d]">Advanced UI</span>
+              </div>
+              <i class="fa-solid fa-angle-right text-[10px] text-gray-400 arrow-transition group-hover:text-blue-600"></i>
+            </button>
+            <ul class="submenu hidden bg-gray-50/50 ml-6 mr-4 rounded-sm mb-1">
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Scrollable</a></li>
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Rating</a></li>
+            </ul>
+          </li>
+          <li>
+            <button class="menu-toggle w-full flex items-center justify-between px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-eraser w-5 text-center text-gray-400 group-hover:text-blue-600"></i>
+                <span class="font-medium text-[13px] text-[#6c757d]">Forms</span>
+                <span class="bg-red-100 text-red-500 text-[10px] font-bold px-1.5 rounded-full ml-auto">8</span>
+              </div>
+            </button>
+          </li>
+          <li>
+            <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <i class="fa-solid fa-list w-5 text-center text-gray-400 group-hover:text-blue-600 mr-3 transition-colors"></i>
+              <span class="font-medium text-[13px] text-[#6c757d]">Tables</span>
+            </a>
+          </li>
+          <li>
+            <button class="menu-toggle w-full flex items-center justify-between px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-chart-pie w-5 text-center text-gray-400 group-hover:text-blue-600"></i>
+                <span class="font-medium text-[13px] text-[#6c757d]">Charts</span>
+              </div>
+              <i class="fa-solid fa-angle-right text-[10px] text-gray-400 arrow-transition group-hover:text-blue-600"></i>
+            </button>
+            <ul class="submenu hidden bg-gray-50/50 ml-6 mr-4 rounded-sm mb-1">
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Apex Charts</a></li>
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">E Chart</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#" class="flex items-center justify-between px-6 py-3 text-sm hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-icons w-5 text-center text-gray-400 group-hover:text-blue-600 transition-colors"></i>
+                <span class="font-medium text-[13px] text-[#6c757d]">Icons</span>
+              </div>
+              <span class="bg-green-100 text-green-600 text-[10px] font-bold px-2 py-0.5 rounded-full">New</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center px-6 py-3 text-sm hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <i class="fa-solid fa-map-location-dot w-5 text-center text-gray-400 group-hover:text-blue-600 mr-3 transition-colors"></i>
+              <span class="font-medium text-[13px] text-[#6c757d]">Maps</span>
+            </a>
+          </li>
+          <li>
+            <button class="menu-toggle w-full flex items-center justify-between px-6 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-blue-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-share-nodes w-5 text-center text-gray-400 group-hover:text-blue-600"></i>
+                <span class="font-medium text-[13px] text-[#6c757d]">Multi Level</span>
+              </div>
+              <i class="fa-solid fa-angle-right text-[10px] text-gray-400 arrow-transition group-hover:text-blue-600"></i>
+            </button>
+            <ul class="submenu hidden bg-gray-50/50 ml-6 mr-4 rounded-sm mb-1">
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Level 1.1</a></li>
+              <li><a href="#" class="block pl-10 py-2 text-[13px] hover:text-blue-600 text-gray-500">Level 1.2</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="h-10"></div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 w-[80%] lg:ml-[250px] bg-[#EFF3F6] min-h-screen flex flex-col transition-all duration-300">
+      <div class="p-4 md:p-6">
+
+        <!-- Breadcrumb -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
+          <div class="uppercase text-[15px] text-[#1d222e] font-bold">Dashboard</div>
+          <p class="text-[14px] text-[#2d3448] mt-1 sm:mt-0">Upcube > <span class="text-[14px] text-[#2d3448bf]">Dashboard</span></p>
+        </div>
+
+        <!-- Top Stats Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-6">
+          <!-- Card 1 -->
+          <div class="h-[146px] rounded-[3px] shadow-xs bg-white relative p-4">
+            
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-[14px] text-[#2d3448] tracking-wide mt-1">Total Sales</p>
+                <p class="text-[21px] text-[#1d222e] font-medium tracking-wider mt-1">1452</p>
+              </div>
+              <div class="w-10 bg-[#EFF2F7] h-[50px] text-blue-500 text-[18px] rounded-[9px] flex justify-center items-center font-bold">
+                <i class="ri-shopping-cart-2-line text-[17px]"></i>
+              </div>
+            </div>
+
+            <div class="text-green-400 lg:mt-2 text-[12px] flex items-center">
+              <i class="ri-arrow-right-up-line font-bold mr-1 relative sm:top-0 lg:-top-[9px]"></i> 9.23% &nbsp;<span class="text-[14px] text-[#2d3448bf]">from previous period</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="h-[146px] rounded-[3px] shadow-xs bg-white relative p-4">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-[14px] text-[#2d3448] tracking-wide mt-1">New Order</p>
+                <p class="text-[21px] text-[#1d222e] font-medium tracking-wider mt-1">938</p>
+              </div>
+              <div class="w-10 bg-[#EFF2F7] h-[50px] text-green-500 text-[18px] rounded-[9px] flex justify-center items-center font-bold">
+                $
+              </div>
+            </div>
+            <div class="text-red-400 lg:mt-2 text-[12px] flex items-center">
+              <i class="ri-arrow-right-down-line mr-1 relative sm:top-0 lg:-top-[9px]"></i> 1.09% &nbsp;<span class="text-[14px] text-[#2d3448bf]">from previous period</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="h-[146px] rounded-[3px] shadow-xs bg-white relative p-4">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-[14px] text-[#2d3448] tracking-wide mt-1">New User</p>
+                <p class="text-[21px] text-[#1d222e] font-medium tracking-wider mt-1">8246</p>
+              </div>
+              <div class="w-10 bg-[#EFF2F7] h-[50px] text-blue-500 text-[18px] rounded-[9px] flex justify-center items-center font-bold">
+                <i class="ri-user-3-line"></i>
+              </div>
+            </div>
+            <div class="text-green-400 lg:mt-2 text-[12px] flex items-center">
+              <i class="ri-arrow-right-up-line font-bold mr-1 relative sm:top-0 lg:-top-[9px]"></i> 16.2% &nbsp;<span class="text-[14px] text-[#2d3448bf]">from previous period</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="h-[146px] rounded-[3px] shadow-xs bg-white relative p-4">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-[14px] text-[#2d3448] tracking-wide mt-1">Unique Visitors</p>
+                <p class="text-[21px] text-[#1d222e] font-medium tracking-wider mt-1">29670</p>
+              </div>
+              <div class="w-10 bg-[#EFF2F7] h-[50px] text-green-500 text-[18px] rounded-[9px] flex justify-center items-center font-bold">
+                <i class="fa-brands fa-btc"></i>
+              </div>
+            </div>
+            <div class="text-green-400 lg:mt-2 text-[12px] flex items-center">
+              <i class="ri-arrow-right-up-line font-bold mr-1 relative sm:top-0 lg:-top-[9px]"></i> 11.7% &nbsp;<span class="text-[14px] text-[#2d3448bf]">from previous period</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="flex flex-col xl:flex-row gap-6 mb-6">
+          <!-- Email Sent Chart -->
+          <div class="w-full xl:w-1/2 rounded-[5px] bg-white p-4 relative min-h-[490px]">
+            <div class="flex justify-between items-center mb-6">
+              <p class="text-[#1D222E] font-medium tracking-wide">Email Sent</p>
+              <div class="text-[14px] text-[#2d3448bf] tracking-wide cursor-pointer">Report <i class="ri-arrow-down-s-line"></i></div>
+            </div>
+            
+            <div class="flex flex-wrap gap-4 md:gap-12 mb-4">
+              <div>
+                <div class="text-[18px] text-[#1d222e] font-medium relative lg:left-2">25,117 <span class="text-[#6fd088] text-[12px] ml-1"><i class="ri-arrow-up-s-fill"></i>2.2%</span></div>
+                <p class="text-[14px] text-[#2d3448bf] tracking-wide relative lg:left-2">Marketplace</p>
+              </div>
+              <div>
+                <div class="text-[18px] text-[#1d222e] font-medium relative lg:left-10">$34,856 <span class="text-[#6fd088] text-[12px] ml-1"><i class="ri-arrow-up-s-fill"></i>1.2%</span></div>
+                <p class="text-[14px] text-[#2d3448bf] tracking-wide relative lg:left-10">Last Week</p>
+              </div>
+              <div>
+                <div class="text-[18px] text-[#1d222e] relative lg:left-12 font-medium">$18,225 <span class="text-[#6fd088] text-[12px] ml-1"><i class="ri-arrow-up-s-fill"></i>1.7%</span></div>
+                <p class="text-[14px] text-[#2d3448bf] tracking-wide relative lg:left-12">Last Month</p>
+              </div>
+            </div>
+            
+            <div id="apexchart" class="w-full h-[350px]"></div>
+          </div>
+
+          <!-- Revenue Chart -->
+          <div class="w-full xl:w-1/2 rounded-[5px] bg-white p-4 relative min-h-[490px]">
+             <div class="flex justify-between items-center mb-6">
+              <p class="text-[#1D222E] font-medium tracking-wide">Revenue</p>
+              <div class="text-[14px] text-[#2d3448bf] tracking-wide cursor-pointer">This Year <i class="ri-arrow-down-s-line"></i></div>
+            </div>
+
+            <div class="flex flex-wrap gap-4 md:gap-12 mb-4">
+              <div>
+                <div class="text-[18px] text-[#1d222e] font-medium relative lg:left-[15px] left-[15px]">25,117 <span class="text-[#6fd088] text-[12px] ml-1"></span></div>
+                <p class="text-[14px] text-[#2d3448bf] tracking-wide relative lg:left-[15px] left-[15px]">Marketplace</p>
+              </div>
+              <div>
+                <div class="text-[18px] text-[#1d222e] font-medium relative lg:left-[55px] left-[55px]">$34,856 <span class="text-[#6fd088] text-[12px] ml-1"></span></div>
+                <p class="text-[14px] text-[#2d3448bf] tracking-wide relative lg:left-[55px]  left-[55px]">Last Week</p>
+              </div>
+              <div>
+                <div class="text-[18px] text-[#1d222e] font-medium relative lg:left-[100px] left-[90px]">$18,225 <span class="text-[#6fd088] text-[12px] ml-1"></span></div>
+                <p class="text-[14px] text-[#2d3448bf] tracking-wide relative lg:left-[100px] left-[90px]">Last Month</p>
+              </div>
+            </div>
+
+            <div id="apexchart2" class="w-full h-[350px]"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Table & Donut -->
+        <div class="flex flex-col xl:flex-row gap-6">
+          
+          <!-- Table Section -->
+          <div class="bg-white shadow-xl rounded-lg w-full xl:w-2/3 h-[452px] flex flex-col overflow-hidden border border-gray-100">
+            <!-- Card Header -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-100 shrink-0 bg-white z-10">
+                <h2 class="text-lg font-bold text-gray-800 tracking-tight">Latest Transactions</h2>
+                <button class="text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Table Container -->
+            <div id="table-container" class="flex-1 overflow-x-auto overflow-y-hidden hide-scroll cursor-grab relative bg-white">
+                <table class="w-full min-w-[850px] text-left border-collapse">
+                    <thead class="bg-[#F8F9FA] text-gray-700 sticky top-0 z-0">
+                        <tr class="border-b border-gray-100">
+                            <th class="py-3 pl-6 pr-4 text-xs font-semibold uppercase tracking-wide">Name</th>
+                            <th class="py-3 px-4 text-xs font-semibold uppercase tracking-wide">Position</th>
+                            <th class="py-3 px-4 text-xs font-semibold uppercase tracking-wide">Status</th>
+                            <th class="py-3 px-4 text-xs font-semibold uppercase tracking-wide">Age</th>
+                            <th class="py-3 px-4 text-xs font-semibold uppercase tracking-wide">Start date</th>
+                            <th class="py-3 px-6 text-xs font-semibold uppercase tracking-wide text-right">Salary</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-600 text-sm">
+                        <!-- Rows -->
+                        <tr class="hover:bg-gray-50 transition duration-150 border-b border-gray-50">
+                            <td class="py-3 pl-6 pr-4 font-medium text-gray-900">Charles Casey</td>
+                            <td class="py-3 px-4">Web Developer</td>
+                            <td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium bg-green-50 text-green-600"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Active</span></td>
+                            <td class="py-3 px-4">23</td>
+                            <td class="py-3 px-4">04 Apr, 2021</td>
+                            <td class="py-3 px-6 text-right font-medium text-gray-700">$42,450</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition duration-150 border-b border-gray-50">
+                            <td class="py-3 pl-6 pr-4 font-medium text-gray-900">Alex Adams</td>
+                            <td class="py-3 px-4">Python Developer</td>
+                            <td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium bg-yellow-50 text-yellow-600"><span class="w-1.5 h-1.5 bg-yellow-500 rounded-full"></span>Deactive</span></td>
+                            <td class="py-3 px-4">28</td>
+                            <td class="py-3 px-4">01 Aug, 2021</td>
+                            <td class="py-3 px-6 text-right font-medium text-gray-700">$25,060</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition duration-150 border-b border-gray-50">
+                            <td class="py-3 pl-6 pr-4 font-medium text-gray-900">Prezy Kelsey</td>
+                            <td class="py-3 px-4">Senior JS Developer</td>
+                            <td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium bg-green-50 text-green-600"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Active</span></td>
+                            <td class="py-3 px-4">35</td>
+                            <td class="py-3 px-4">15 Jun, 2021</td>
+                            <td class="py-3 px-6 text-right font-medium text-gray-700">$59,350</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition duration-150 border-b border-gray-50">
+                            <td class="py-3 pl-6 pr-4 font-medium text-gray-900">Ruhi Fancher</td>
+                            <td class="py-3 px-4">React Developer</td>
+                            <td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium bg-green-50 text-green-600"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Active</span></td>
+                            <td class="py-3 px-4">25</td>
+                            <td class="py-3 px-4">01 Mar, 2021</td>
+                            <td class="py-3 px-6 text-right font-medium text-gray-700">$23,700</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition duration-150 border-b border-gray-50">
+                            <td class="py-3 pl-6 pr-4 font-medium text-gray-900">Juliet Pineda</td>
+                            <td class="py-3 px-4">Senior Web Designer</td>
+                            <td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium bg-green-50 text-green-600"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Active</span></td>
+                            <td class="py-3 px-4">38</td>
+                            <td class="py-3 px-4">01 Jan, 2021</td>
+                            <td class="py-3 px-6 text-right font-medium text-gray-700">$69,185</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition duration-150 border-b border-gray-50">
+                            <td class="py-3 pl-6 pr-4 font-medium text-gray-900">Den Simpson</td>
+                            <td class="py-3 px-4">Web Designer</td>
+                            <td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium bg-yellow-50 text-yellow-600"><span class="w-1.5 h-1.5 bg-yellow-500 rounded-full"></span>Deactive</span></td>
+                            <td class="py-3 px-4">21</td>
+                            <td class="py-3 px-4">01 Sep, 2021</td>
+                            <td class="py-3 px-6 text-right font-medium text-gray-700">$37,845</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition duration-150">
+                            <td class="py-3 pl-6 pr-4 font-medium text-gray-900">Mahek Torres</td>
+                            <td class="py-3 px-4">Senior Laravel Dev</td>
+                            <td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium bg-green-50 text-green-600"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Active</span></td>
+                            <td class="py-3 px-4">32</td>
+                            <td class="py-3 px-4">20 May, 2021</td>
+                            <td class="py-3 px-6 text-right font-medium text-gray-700">$55,100</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+          </div>
+
+          <!-- Donut Chart Section -->
+          <div class="bg-white w-full xl:w-1/3 h-[452px] rounded-[3px] shadow-xl p-6 flex flex-col relative font-sans">
+            
+            <!-- Header: Title & Dropdown -->
+            <div class="flex justify-between items-start mb-8 relative z-20">
+                <h2 class="text-[15px] font-bold text-[#1d222e]">Monthly Earnings</h2>
+                
+                <!-- Dropdown Container -->
+                <div class="relative">
+                    <button id="dropdown-btn" class="flex items-center gap-2 text-gray-500 border border-gray-200 rounded-lg px-3 py-1 text-sm hover:bg-gray-50 transition">
+                        <span id="selected-month">Apr</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <div id="dropdown-menu" class="hidden absolute right-0 mt-2 w-24 bg-white border border-gray-100 rounded-lg shadow-lg overflow-hidden">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 dropdown-item">Apr</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 dropdown-item">Mar</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 dropdown-item">Feb</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 dropdown-item">Jan</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="flex justify-between items-center mb-10 px-2">
+                <div class="text-center">
+                    <p class="text-[18px] font-bold text-[#1d222e]">3475</p>
+                    <p class="text-[14px] text-[#2d3448] mt-1">Market Pl...</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-[18px] font-bold text-[#1d222e]">458</p>
+                    <p class="text-[14px] text-[#2d3448] mt-1">Last Week</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-[18px] font-bold text-[#1d222e]">9062</p>
+                    <p class="text-[14px] text-[#2d3448] mt-1">Last Month</p>
+                </div>
+            </div>
+
+            <!-- Donut Chart Section -->
+            <div class="flex-1 relative flex items-center justify-center">
+                
+                <!-- Tooltip (Hidden by default) -->
+                <div id="tooltip" class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-4 opacity-0 z-10 bg-gray-800 text-white text-xs px-3 py-1.5 rounded-md shadow-lg whitespace-nowrap">
+                    Value: 0
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
+                </div>
+
+                <svg viewBox="0 0 36 36" class="w-64 h-64 transform -rotate-90">
+                    <!-- Segment 1 -->
+                    <circle cx="18" cy="18" r="15.9155" 
+                        fill="transparent" stroke="#0EA5E9" stroke-width="4" 
+                        stroke-dasharray="45, 100" class="chart-segment"
+                        data-label="Market Place" data-value="42" data-color="text-sky-500" data-bg="bg-sky-500"
+                    ></circle>
+
+                    <!-- Segment 2 -->
+                    <circle cx="18" cy="18" r="15.9155" 
+                        fill="transparent" stroke="#6EE7B7" stroke-width="4" 
+                        stroke-dasharray="30, 100" stroke-dashoffset="-45" class="chart-segment"
+                        data-label="Last Week" data-value="26" data-color="text-green-400" data-bg="bg-green-400"
+                    ></circle>
+
+                    <!-- Segment 3 -->
+                    <circle cx="18" cy="18" r="15.9155" 
+                        fill="transparent" stroke="#FBBF24" stroke-width="4" 
+                        stroke-dasharray="25, 100" stroke-dashoffset="-75" class="chart-segment"
+                        data-label="Last Month" data-value="15" data-color="text-amber-400" data-bg="bg-amber-400"
+                    ></circle>
+                </svg>
+
+                <!-- Center Text -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <span id="center-label" class="text-xl font-bold text-gray-300 transition-colors duration-200">Ethereum</span>
+                </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <footer class="bg-white border-t border-gray-200 w-full mt-auto">
+        <div class="max-w-7xl mx-auto px-6 py-6">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="text-sm text-gray-600 mb-2 md:mb-0">
+                    2025 © Upcube.
+                </div>
+                <div class="text-sm text-gray-600 flex items-center">
+                    Crafted with 
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 text-red-500 mx-1">
+                        <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+                    </svg>
+                    by <span class="text-gray-800 ml-1">Mubeen Amjad</span>
+                </div>
+            </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+
+
+
+
+
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
