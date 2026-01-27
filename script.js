@@ -41,7 +41,7 @@
     });
 
     // --- Sidebar & Accordion Logic ---
-    document.addEventListener('DOMContentLoaded', () => {
+    function initSidebar() {
       const toggles = document.querySelectorAll('.menu-toggle');
       toggles.forEach(toggle => {
         toggle.addEventListener('click', (e) => {
@@ -83,7 +83,7 @@
 
       if(mobileBtn) mobileBtn.addEventListener('click', toggleSidebar);
       if(overlay) overlay.addEventListener('click', toggleSidebar);
-    });
+    }
 
     // --- ApexCharts Initialization ---
     var options1 = {
@@ -245,4 +245,70 @@
             if(tooltip) tooltip.classList.add('opacity-0');
         });
     });
-   
+
+    // --- Weather Logic ---
+    async function seeweather() {
+        const nameRef = document.getElementById("city-input");
+        const resultRef = document.getElementById("weather-result");
+
+        if (!nameRef || !resultRef) return;
+
+        const city = nameRef.value.trim();
+
+        if (city === "") {
+            resultRef.innerText = "Enter city to check";
+            return;
+        }
+
+        resultRef.innerText = "Loading...";
+
+        try {
+            const checkresult = await fetch(`https://p2pclouds.up.railway.app/v1/learn/weather?city=${city}`);
+            const weather = await checkresult.json();
+
+            if (weather && weather.current) {
+                const currentTemp = weather.current.temp_c;
+                const humidity = weather.current.humidity;
+                const condition = weather.current.condition.text;
+
+                resultRef.innerHTML = '';
+                const citySpan = document.createElement('span');
+                citySpan.className = 'font-bold';
+                citySpan.textContent = city;
+
+                resultRef.appendChild(citySpan);
+                resultRef.appendChild(document.createTextNode(`: ${currentTemp}°C`));
+                resultRef.appendChild(document.createElement('br'));
+
+                const detailSpan = document.createElement('span');
+                detailSpan.className = 'text-gray-500';
+                detailSpan.textContent = `${condition}, ${humidity}% Hum.`;
+                resultRef.appendChild(detailSpan);
+            } else {
+                resultRef.innerText = "City not found";
+            }
+        } catch (error) {
+            resultRef.innerText = "Error fetching weather";
+            console.error("Weather Fetch Error:", error);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initSidebar();
+
+        const weatherBtn = document.getElementById("check-weather-btn");
+        const cityInput = document.getElementById("city-input");
+
+        if (weatherBtn) {
+            weatherBtn.addEventListener("click", seeweather);
+        }
+
+        if (cityInput) {
+            cityInput.addEventListener("keypress", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    seeweather();
+                }
+            });
+        }
+    });

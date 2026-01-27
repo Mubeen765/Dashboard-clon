@@ -90,7 +90,7 @@
         </div>
 
       
-        <button class="text-xl hover:text-white relative lg:left-20 md:left-20 left-5 transition-colors">
+        <button id="mobileMenuBtn" class="text-xl hover:text-white relative lg:left-20 md:left-20 left-5 transition-colors">
           <i class="fa-solid fa-bars"></i>
         </button>
 
@@ -278,7 +278,7 @@
     <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden transition-opacity opacity-0"></div>
 
     <!-- SIDEBAR -->
-    <section id="sidebar" class="fixed top-16 left-0 z-50 h-[calc(100vh-64px)] w-[250px] bg-white shadow-xl border-r border-gray-100 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col overflow-y-auto custom-scrollbar">
+    <section id="sidebar" class="fixed top-16 left-0 z-50 h-[calc(100vh-64px)] w-[250px] bg-white shadow-xl border-r border-gray-100 -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col overflow-y-auto custom-scrollbar">
       <div class="flex flex-col items-center justify-center py-8 bg-white">
         <div class="relative -top-2">
           <img src="/image/avatar-1.jpg" alt="Profile" class="w-[81px] h-[81px] rounded-full border-4 border-gray-50 object-cover shadow-sm">
@@ -449,7 +449,7 @@
     </section>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 w-[80%] lg:ml-[250px] bg-[#EFF3F6] min-h-screen flex flex-col transition-all duration-300">
+    <main class="flex-1 lg:ml-[250px] bg-[#EFF3F6] min-h-screen flex flex-col transition-all duration-300">
       <div class="p-4 md:p-6">
 
         <!-- Breadcrumb -->
@@ -523,6 +523,25 @@
             </div>
             <div class="text-green-400 lg:mt-2 text-[12px] flex items-center">
               <i class="ri-arrow-right-up-line font-bold mr-1 relative sm:top-0 lg:-top-[9px]"></i> 11.7% &nbsp;<span class="text-[14px] text-[#2d3448bf]">from previous period</span>
+            </div>
+          </div>
+
+          <!-- Weather Card -->
+          <div class="min-h-[146px] rounded-[3px] shadow-xs bg-white relative p-4 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <div class="overflow-hidden">
+                <p class="text-[14px] text-[#2d3448] tracking-wide mt-1">Local Weather</p>
+                <div id="weather-result" class="text-[13px] text-[#1d222e] mt-1 leading-tight">
+                  Enter city to check
+                </div>
+              </div>
+              <div class="w-10 bg-[#EFF2F7] h-[40px] shrink-0 text-blue-500 text-[18px] rounded-[9px] flex justify-center items-center font-bold">
+                <i class="fa-solid fa-cloud-sun"></i>
+              </div>
+            </div>
+            <div class="flex gap-2 mt-auto">
+              <input type="text" id="city-input" placeholder="City..." class="text-xs border rounded px-2 py-1.5 w-full outline-none focus:ring-1 focus:ring-blue-400">
+              <button id="check-weather-btn" class="bg-blue-500 text-white text-[10px] font-bold px-2 py-1 rounded hover:bg-blue-600 transition-colors uppercase tracking-wider">Check</button>
             </div>
           </div>
         </div>
